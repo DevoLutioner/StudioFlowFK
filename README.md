@@ -2,7 +2,9 @@
 
 在 KK CharaStudio 里沿弧线抬起一只脚，骨盆、胸肩和双臂会跟着调整。松手后可以切回原生 IK，用游戏手柄继续修姿势。
 
-**[下载 KK 版 1.3.0](https://github.com/DevoLutioner/StudioFlowFK/releases/download/v1.3.0/StudioFlowFK-1.3.0-KK.zip)** · [版本说明与校验值](https://github.com/DevoLutioner/StudioFlowFK/releases/tag/v1.3.0)
+**[下载 KK 版 1.3.1](https://github.com/DevoLutioner/StudioFlowFK/releases/download/v1.3.1/StudioFlowFK-1.3.1-KK.zip)** · [版本说明与校验值](https://github.com/DevoLutioner/StudioFlowFK/releases/tag/v1.3.1)
+
+**1.3.1 修复了 Timeline 1.5.5.1 无法写入关键帧的问题。** 如果点击写帧后看到「当前时间轴版本不支持写帧」，只需更新本插件，保留现有 `Timeline.dll` 即可。
 
 ## 安装与打开
 
@@ -10,7 +12,7 @@
 2. 退出工作室，将安装包里的 `BepInEx` 文件夹合并到含有 `CharaStudio.exe` 的游戏目录。升级时覆盖原有的 `StudioFlowFK.dll`，保留设置。
 3. 启动工作室，选中角色，按 **左 Ctrl + 左 Alt + K** 打开面板，点「联动 IK」。直接拖动脚踝可抬腿。点一下关节，按 **W** 沿轴移动，按 **E** 沿轴旋转，按 **R** 交回原生缩放。
 
-> 请下载上方的 **StudioFlowFK-1.3.0-KK.zip**。GitHub 自动生成的 Source code 压缩包只含本页说明。
+> 请下载上方的 **StudioFlowFK-1.3.1-KK.zip**。GitHub 自动生成的 Source code 压缩包只含本页说明。
 
 ## 三种入口
 
@@ -77,7 +79,8 @@
 - 联动 IK 写入根位置、13 个 IK 目标位置及双手双脚旋转，共 18 轨。混合模式启用 FK 头颈时再加两条旋转轨，共 20 轨。联动 FK 仍写根位置和 22 条 FK 旋转轨。不会写表情、手指、裙子、头发或其他角色。同一时间已有的目标键会更新数值并保留曲线。目标轨被禁用时本次整批跳过。
 - **写帧不进入工作室姿势撤销队列。** 覆盖已有动作前建议另存场景。拖动只改当前姿势，换时间前记得手动写帧。
 - 支撑脚与手腕约束只在拖动时求解。两个键之间由 Timeline 对原生目标或骨骼轨道做插值。若中间帧有滑动，在动作弧线中段再摆一帧。
-- 写帧适配 IllusionMods 公开发行的 KK Timeline [1.6.0](https://github.com/IllusionMods/HSPlugins/releases/tag/r2.26.1) 和 [1.5.6](https://github.com/IllusionMods/HSPlugins/releases/tag/r2.25)。从对应版本的 KK_HSPlugins 压缩包中安装 Timeline 及其依赖。Timeline 未安装时仍可摆姿势。其他播放插件、物理接管或外部约束持续写同一批骨骼时，先暂停对应控制。
+- 写帧支持 KK Timeline 1.5.5.1、[1.5.6](https://github.com/IllusionMods/HSPlugins/releases/tag/r2.25) 和 [1.6.0](https://github.com/IllusionMods/HSPlugins/releases/tag/r2.26.1)。使用 1.5.5.1 时，如果旧版拖动器提示「当前时间轴版本不支持写帧」，只需把 StudioFlowFK 更新到 1.3.1，保留现有 Timeline.dll。
+- 从对应版本的 KK_HSPlugins 压缩包中安装 Timeline 及其依赖。Timeline 未安装时仍可摆姿势。其他播放插件、物理接管或外部约束持续写同一批骨骼时，先暂停对应控制。
 
 ## 安装与卸载
 
